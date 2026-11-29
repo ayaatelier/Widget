@@ -255,7 +255,9 @@
         .then(function(res){
           return res.text().then(function(t){
             var j = null; try { j = JSON.parse(t); } catch(x) {}
-            if(res.ok && !(j && j.status === 'error')){ showThanks(); } else { fail(); }
+            if(j && j.status === 'success'){ showThanks(); }
+            else if(j && j.status === 'error'){ fail(); }
+            else { form.submit(); } // unexpected reply: post the normal way so Kit handles it
           });
         })
         .catch(function(){ form.submit(); }); // if the browser blocks the background request, post the normal way
