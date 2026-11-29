@@ -91,6 +91,9 @@
   .steps li::before{content:counter(s);position:absolute;left:18px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:var(--sand);color:var(--clay-deep);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
   .steps strong{color:var(--ink);font-weight:700}
 
+  .thanks .btn{margin-top:18px}
+  .err{margin-top:10px;color:#9B2C1F;font-size:15px}
+
   @media (min-width:600px){
     body{font-size:18px}
     .signup form{flex-direction:row}
@@ -122,10 +125,12 @@
           <button class="btn" type="submit">Send me the free tracker</button>
         </form>
         <p class="fine" id="signup-note">Free. No spam. Unsubscribe anytime. Your tracker link arrives by email, so check your inbox (and Promotions).</p>
+        <p class="err" id="signup-err" role="alert" hidden></p>
 
         <div class="thanks" id="thanks" hidden>
-          <strong>Almost there!</strong>
-          <p>Check your inbox. Your free tracker link is on its way. If you don't see the email in a few minutes, look in Promotions or Spam.</p>
+          <strong>You're in!</strong>
+          <p>Your tracker is ready. I've also emailed you the link. If you don't see it in a few minutes, look in Promotions or Spam.</p>
+          <a class="btn" href="https://round-capacity-3f6.notion.site/Client-Project-Tracker-40df1e44619981c58dedf002ffe5aab0" target="_blank" rel="noopener">Open the tracker in Notion</a>
         </div>
       </div>
     </div>
@@ -219,15 +224,42 @@
 </div>
 
 <script>
-  // After subscribing, Kit sends people back here with ?subscribed=1 (set in the Kit form's redirect URL)
   (function(){
-    if(/[?&]subscribed=1/.test(location.search)){
-      document.getElementById('signup-form').hidden = true;
-      document.getElementById('signup-note').hidden = true;
-      document.getElementById('thanks').hidden = false;
+    var form = document.getElementById('signup-form');
+    var note = document.getElementById('signup-note');
+    var thanks = document.getElementById('thanks');
+    var err = document.getElementById('signup-err');
+    var btn = form.querySelector('button');
+    var label = btn.textContent;
+
+    function showThanks(){
+      form.hidden = true; note.hidden = true; err.hidden = true; thanks.hidden = false;
       var h = document.getElementById('get');
       if(h && h.scrollIntoView){ h.scrollIntoView(); }
     }
+    function fail(){
+      btn.disabled = false; btn.textContent = label;
+      err.textContent = 'Something went wrong. Please check your email address and try again.';
+      err.hidden = false;
+    }
+
+    // If Kit sends people back here with ?subscribed=1, show the thank-you too
+    if(/[?&]subscribed=1/.test(location.search)){ showThanks(); }
+
+    form.addEventListener('submit', function(e){
+      if(!window.fetch || !window.FormData){ return; } // old browsers: normal form post to Kit
+      e.preventDefault();
+      err.hidden = true;
+      btn.disabled = true; btn.textContent = 'Sending...';
+      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+        .then(function(res){
+          return res.text().then(function(t){
+            var j = null; try { j = JSON.parse(t); } catch(x) {}
+            if(res.ok && !(j && j.status === 'error')){ showThanks(); } else { fail(); }
+          });
+        })
+        .catch(function(){ form.submit(); }); // if the browser blocks the background request, post the normal way
+    });
   })();
 </script>
 </body>
