@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free Client Tracker for Notion · Aya Atelier</title>
-<meta name="description" content="A free Notion client tracker for freelancers and small businesses. See every lead, project, payment and follow-up in one calm place.">
-<meta property="og:title" content="Free Client Tracker for Notion · Aya Atelier">
+<title>Free Client &amp; Project Tracker for Notion · Aya Atelier</title>
+<meta name="description" content="A free Notion client and project tracker for freelancers and small businesses. Clients, deadlines, feedback and payments in one place, so nothing lives only in WhatsApp or email.">
+<meta property="og:title" content="Free Client &amp; Project Tracker for Notion · Aya Atelier">
 <meta property="og:description" content="Never lose track of a client again. A free Notion template for freelancers and small businesses.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="client-tracker-preview.png">
@@ -86,6 +86,11 @@
   footer{border-top:1px solid var(--line);padding:22px 0 36px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
   footer .brand{font-size:20px;color:var(--ink)}
 
+  .steps{list-style:none;counter-reset:s;display:grid;gap:12px}
+  .steps li{counter-increment:s;position:relative;padding:16px 18px 16px 62px;background:#fff;border:1px solid var(--line);border-radius:14px;color:var(--muted);font-size:16px}
+  .steps li::before{content:counter(s);position:absolute;left:18px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:var(--sand);color:var(--clay-deep);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+  .steps strong{color:var(--ink);font-weight:700}
+
   @media (min-width:600px){
     body{font-size:18px}
     .signup form{flex-direction:row}
@@ -108,7 +113,7 @@
   <main>
     <div class="hero" id="get">
       <h1>Never lose track of a <em>client</em> again.</h1>
-      <p class="lead">A free Notion client tracker for freelancers and small businesses. See every lead, project, payment and follow-up in one calm place. Set up in minutes.</p>
+      <p class="lead">A free Notion template that keeps your clients, deadlines, feedback and payments in one place, so nothing lives only in WhatsApp or email.</p>
 
       <div class="signup">
         <!-- Posts straight to the Kit form (ID 10259972), so subscribers land in your Kit list -->
@@ -116,23 +121,23 @@
           <input type="email" name="email_address" aria-label="Email address" placeholder="Your email address" autocomplete="email" required>
           <button class="btn" type="submit">Send me the free tracker</button>
         </form>
-        <p class="fine" id="signup-note">Free. No spam. Unsubscribe anytime. You'll get a quick email to confirm first, so check your inbox (and Promotions).</p>
+        <p class="fine" id="signup-note">Free. No spam. Unsubscribe anytime. Your tracker link arrives by email, so check your inbox (and Promotions).</p>
 
         <div class="thanks" id="thanks" hidden>
           <strong>Almost there!</strong>
-          <p>Check your inbox and confirm your subscription. Once you do, your tracker link arrives. If you don't see the email in a few minutes, look in Promotions or Spam.</p>
+          <p>Check your inbox. Your free tracker link is on its way. If you don't see the email in a few minutes, look in Promotions or Spam.</p>
         </div>
       </div>
     </div>
 
     <!-- Add a real screenshot of your tracker named client-tracker-preview.png in the same folder. If the file is missing, this block hides itself. -->
     <figure class="preview" id="preview">
-      <img src="client-tracker-preview.png" alt="Screenshot of the client tracker board in Notion" onerror="document.getElementById('preview').style.display='none'">
+      <img src="client-tracker-preview.png" alt="Screenshot of the Client &amp; Project Tracker in Notion" onerror="document.getElementById('preview').style.display='none'">
     </figure>
 
     <div class="quote">
       <span class="label">Why I built this</span>
-      <p>Your clients shouldn't live in your DMs, your notes app and your memory.</p>
+      <p>Nothing about your clients should live only in WhatsApp or email.</p>
     </div>
 
     <section>
@@ -140,25 +145,46 @@
       <div class="grid">
         <div class="card">
           <span class="n">01</span>
-          <h3>Client pipeline</h3>
-          <p>Move each client from Lead to Active to Completed on one simple board.</p>
+          <h3>Project board</h3>
+          <p>See every job by stage: To do, In progress, Waiting on feedback, Revisions and Done.</p>
         </div>
         <div class="card">
           <span class="n">02</span>
-          <h3>Client pages</h3>
-          <p>Contact details, project info and notes, all in one place for every client.</p>
+          <h3>Client list</h3>
+          <p>Contact (WhatsApp or email), where they found you, and whether they're a Lead, Active or Past client.</p>
         </div>
         <div class="card">
           <span class="n">03</span>
-          <h3>Payment tracker</h3>
-          <p>See what's paid, pending or overdue at a glance.</p>
+          <h3>Clients linked to projects</h3>
+          <p>Every project belongs to a client, so you see how many projects they've had and their total value.</p>
         </div>
         <div class="card">
           <span class="n">04</span>
-          <h3>Follow-up reminders</h3>
-          <p>Never let a lead go quiet because you forgot to reply.</p>
+          <h3>Fees and payments</h3>
+          <p>Add the fee for each project and mark it Unpaid, Advance paid or Paid.</p>
+        </div>
+        <div class="card">
+          <span class="n">05</span>
+          <h3>Feedback and next steps</h3>
+          <p>Paste client feedback in one place and write the next step, so you always know what's waiting.</p>
+        </div>
+        <div class="card">
+          <span class="n">06</span>
+          <h3>Deadlines and priority</h3>
+          <p>Set a priority and a deadline for each project, and open the calendar to see what's due.</p>
         </div>
       </div>
+      <p class="fine">It comes with sample data so you can see how everything works. Delete it and add your own.</p>
+    </section>
+
+    <section>
+      <span class="label">How it works</span>
+      <ol class="steps">
+        <li><strong>Add each client</strong> in the Clients table.</li>
+        <li><strong>Add each job</strong> in the Projects table and pick the client it belongs to.</li>
+        <li><strong>Move the status</strong> as the work moves, and paste client feedback into the notes.</li>
+        <li><strong>Check the board</strong> to see what's waiting on feedback.</li>
+      </ol>
     </section>
 
     <section>
