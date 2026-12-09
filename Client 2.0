@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171916">
+<title>Client & Project Tracker | Aya Atelier</title>
+<meta name="description" content="A free Notion workspace for clients, projects, deadlines, feedback and payments.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --dark:#171916;
+  --dark2:#242720;
+  --cream:#f3eee5;
+  --sand:#e8dfd2;
+  --ink:#292a24;
+  --muted:#77766d;
+  --olive:#a5a98b;
+  --rust:#a9593c;
+  --line:#d9d0c3;
+  --serif:"Instrument Serif",Georgia,serif;
+  --sans:"DM Sans",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.65}
+a{color:inherit}
+.wrap{width:min(1120px,calc(100% - 42px));margin:auto}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase}
+header{position:absolute;top:0;width:100%;color:var(--cream);border-bottom:1px solid #ffffff26}
+.nav{height:78px;display:flex;justify-content:space-between;align-items:center}
+.brand{font:27px var(--serif)}
+.nav a{font-size:11px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border-bottom:1px solid #aaa;padding-bottom:5px}
+.hero{background:var(--dark);color:var(--cream);padding:155px 0 95px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:65px;align-items:center}
+.hero .eyebrow{color:var(--olive);margin-bottom:25px}
+h1,h2,h3{font-family:var(--serif);font-weight:400}
+h1{font-size:clamp(58px,8vw,100px);line-height:.92;margin:0 0 25px}
+h1 em,h2 em{color:var(--olive)}
+.lead{color:#c7c6bb;max-width:450px;font-size:17px;margin-bottom:30px}
+.button{display:inline-block;padding:16px 24px;background:var(--cream);color:var(--dark);text-decoration:none;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.secondary{color:var(--cream);margin-left:20px;font-size:13px;text-decoration:none;border-bottom:1px solid #777;padding-bottom:5px}
+.hero-note{font-size:12px;color:#999b90;margin-top:35px}
+.mock{background:#e9e5dc;color:#292a24;padding:15px;border-radius:4px;box-shadow:0 30px 70px #0008;transform:rotate(1deg)}
+.mock-top{display:flex;justify-content:space-between;border-bottom:1px solid #d4cec2;padding:10px}
+.mock-top strong{font:25px var(--serif)}
+.mock-top span{font-size:9px;letter-spacing:2px;text-transform:uppercase}
+.mock-body{padding:18px 8px}
+.mock-title{font:30px var(--serif);margin-bottom:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#fffdf8;padding:12px;border:1px solid #ddd6ca}
+.stat small{display:block;font-size:9px;text-transform:uppercase;color:#777}
+.stat b{font:25px var(--serif)}
+.table-head,.project{display:grid;grid-template-columns:1.2fr .9fr .7fr;gap:8px;padding:12px 7px;border-bottom:1px solid #d6d0c5;font-size:10px}
+.table-head{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#777}
+.project b{font-weight:600}
+.status{background:#e0e2d4;padding:4px 6px;color:#596044;font-size:9px}
+.wait{background:#eee0d5;color:#89583f}
+.done{background:#dce5dc;color:#4c6651}
+.mock-foot{font-size:9px;color:#777;padding:13px 5px 3px;letter-spacing:1px}
+.ticker{background:var(--sand);border-bottom:1px solid var(--line);padding:17px 0}
+.ticker .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#666}
+.ticker b{color:var(--rust)}
+.section{padding:100px 0}
+.section-head{display:grid;grid-template-columns:.7fr 1.3fr;gap:50px;margin-bottom:45px}
+.section-head .eyebrow,.label{color:var(--rust)}
+h2{font-size:clamp(43px,6vw,68px);line-height:1;margin:0}
+.intro{max-width:520px;color:var(--muted);margin-top:20px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.feature{padding:26px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:215px}
+.number{font-size:11px;color:var(--rust);letter-spacing:2px}
+.feature h3{font-size:29px;margin:25px 0 8px}
+.feature p{font-size:14px;color:var(--muted);margin:0}
+.workflow{background:var(--sand)}
+.workflow-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.workflow p{color:var(--muted)}
+.steps{list-style:none;padding:0;margin:0;border-top:1px solid #cfc5b7}
+.steps li{padding:20px 0;border-bottom:1px solid #cfc5b7;display:flex;gap:18px}
+.steps li>span:first-child{font:25px var(--serif);color:var(--rust)}
+.steps strong{display:block;font-size:14px}
+.steps small{color:var(--muted)}
+.audience{text-align:center;padding:90px 0}
+.audience h2{max-width:750px;margin:15px auto 30px}
+.pills{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.pill{border:1px solid var(--line);border-radius:40px;padding:9px 17px;font-size:12px}
+.signup{background:var(--dark);color:var(--cream);padding:100px 0}
+.signup-grid{display:grid;grid-template-columns:1fr .9fr;gap:70px;align-items:center}
+.signup-copy .eyebrow{color:var(--olive)}
+.signup-copy p{color:#bbbcb1;max-width:440px}
+.signup-card{background:var(--cream);color:var(--ink);padding:30px}
+.signup-card .eyebrow{color:var(--rust)}
+.signup-card h3{font-size:35px;margin:5px 0}
+.signup-card>p{font-size:13px;color:var(--muted)}
+.signup-form{display:grid;gap:10px;margin-top:20px}
+.signup-form input{padding:15px;border:1px solid var(--line);background:#fff;font:15px var(--sans);width:100%}
+.signup-form button{background:var(--dark);color:var(--cream);border:0;padding:17px;font-weight:700;font-size:11px;letter-spacing:2px;text-transform:uppercase;cursor:pointer}
+.signup-form button:disabled{opacity:.6}
+.note,.error{font-size:11px;color:var(--muted)}
+.error{color:#a33}
+.thanks{background:var(--sand);padding:20px}
+.thanks strong{font:30px var(--serif)}
+.thanks p{font-size:13px;color:var(--muted)}
+.thanks a{display:inline-block;background:var(--dark);color:white;padding:12px;text-decoration:none;font-size:11px}
+.custom{background:#e6ded2;padding:85px 0}
+.custom-inner{display:flex;justify-content:space-between;align-items:center;gap:35px}
+.custom-copy{max-width:650px}
+.custom p{color:var(--muted)}
+.custom .button{background:var(--dark);color:var(--cream);white-space:nowrap}
+footer{background:var(--dark);color:var(--cream);padding:25px 0}
+.footer{display:flex;justify-content:space-between;align-items:center;gap:15px}
+footer small{color:#aaa;font-size:11px}
+[hidden]{display:none!important}
+@media(max-width:760px){
+ .hero{padding:125px 0 70px}
+ .hero-grid,.workflow-grid,.signup-grid{grid-template-columns:1fr;gap:40px}
+ .mock{transform:none}
+ .section{padding:75px 0}
+ .section-head{grid-template-columns:1fr;gap:15px}
+ .features{grid-template-columns:repeat(2,1fr)}
+ .custom-inner{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:480px){
+ .wrap{width:calc(100% - 34px)}
+ h1{font-size:65px}
+ .features{grid-template-columns:1fr}
+ .feature{min-height:0}
+ .secondary{display:block;margin:20px 0 0}
+ .stats{gap:5px}
+ .stat{padding:8px}
+ .project{font-size:9px}
+ .footer{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap nav">
+  <span class="brand">Aya Atelier</span>
+  <a href="#get">Get the free tracker ↗</a>
+ </div>
+</header>
+
+<main>
+<section class="hero">
+ <div class="wrap hero-grid">
+  <div>
+   <p class="eyebrow">A Notion workspace for client work</p>
+   <h1>Good work deserves a <em>clear space.</em></h1>
+   <p class="lead">Keep your clients, projects, deadlines, feedback and payments together. One considered workspace, instead of details scattered across chats and inboxes.</p>
+   <a class="button" href="#get">Get the free tracker ↗</a>
+   <a class="secondary" href="#inside">Explore the workspace</a>
+   <p class="hero-note">Made for freelancers, creatives and small businesses.</p>
+  </div>
+
+  <div class="mock" aria-label="Illustrative Notion dashboard preview">
+   <div class="mock-top"><strong>Your work, in view.</strong><span>Client desk · Notion</span></div>
+   <div class="mock-body">
+    <div class="mock-title">Project desk</div>
+    <div class="stats">
+     <div class="stat"><small>Active projects</small><b>04</b></div>
+     <div class="stat"><small>Awaiting feedback</small><b>02</b></div>
+     <div class="stat"><small>Payments due</small><b>01</b></div>
+    </div>
+    <div class="table-head"><span>Project</span><span>Client</span><span>Status</span></div>
+    <div class="project"><b>Brand identity</b><span>Mira Studio</span><span class="status">In progress</span></div>
+    <div class="project"><b>Website copy</b><span>North & Co.</span><span class="status wait">Feedback</span></div>
+    <div class="project"><b>Social templates</b><span>Aster Home</span><span class="status done">Done</span></div>
+    <div class="project"><b>Monthly content</b><span>Mira Studio</span><span class="status">To do</span></div>
+    <div class="mock-foot">CLIENTS · PROJECTS · DEADLINES · PAYMENTS</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="ticker"><div class="wrap">
+ <span>Clients <b>✳</b></span><span>Projects <b>✳</b></span><span>Deadlines <b>✳</b></span><span>Feedback <b>✳</b></span><span>Payments <b>✳</b></span>
+</div></div>
+
+<section class="section" id="inside">
+ <div class="wrap">
+  <div class="section-head">
+   <p class="eyebrow">01 / What's inside</p>
+   <div><h2>The moving parts, <em>finally together.</em></h2>
+    <p class="intro">A practical setup for keeping the details of client work close at hand, from the first project note to the final payment.</p>
+   </div>
+  </div>
+  <div class="features">
+   <article class="feature"><span class="number">01</span><h3>Project board</h3><p>Move each job through To do, In progress, Waiting on feedback, Revisions and Done.</p></article>
+   <article class="feature"><span class="number">02</span><h3>Client list</h3><p>Keep contact details, where a client found you, and whether they are a Lead, Active or Past client.</p></article>
+   <article class="feature"><span class="number">03</span><h3>Connected records</h3><p>Link projects to clients, so the work and the relationship stay connected.</p></article>
+   <article class="feature"><span class="number">04</span><h3>Fees & payments</h3><p>Record each project fee and track whether it is Unpaid, Advance paid or Paid.</p></article>
+   <article class="feature"><span class="number">05</span><h3>Feedback & next steps</h3><p>Keep client feedback and your next action with the project, not buried in a chat.</p></article>
+   <article class="feature"><span class="number">06</span><h3>Deadlines & priority</h3><p>Set due dates and priorities, then use the calendar to see what's coming up.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="section workflow">
+ <div class="wrap workflow-grid">
+  <div>
+   <p class="eyebrow label">02 / A simple rhythm</p>
+   <h2>Less searching. More <em>doing.</em></h2>
+   <p>You don't need a complicated system to stay organised. Add the details once, update the project as it moves, and let your board show you what needs attention.</p>
+  </div>
+  <ol class="steps">
+   <li><span>01</span><div><strong>Add your client</strong><small>Save their contact details and a little context.</small></div></li>
+   <li><span>02</span><div><strong>Add the project</strong><small>Connect it to the client, then set a fee and deadline.</small></div></li>
+   <li><span>03</span><div><strong>Update as you go</strong><small>Move the status and note feedback or the next step.</small></div></li>
+   <li><span>04</span><div><strong>See what needs you</strong><small>Check the board and calendar before the day gets busy.</small></div></li>
+  </ol>
+ </div>
+</section>
+
+<section class="audience">
+ <div class="wrap">
+  <p class="eyebrow label">03 / Made to be useful</p>
+  <h2>A little more order for <em>independent work.</em></h2>
+  <div class="pills">
+   <span class="pill">Freelancers</span><span class="pill">Designers & creatives</span><span class="pill">Coaches & consultants</span><span class="pill">Small businesses</span><span class="pill">Home-based businesses</span>
+  </div>
+ </div>
+</section>
+
+<section class="signup" id="get">
+ <div class="wrap signup-grid">
+  <div class="signup-copy">
+   <p class="eyebrow">Your next project, a little clearer</p>
+   <h2>Start with the <em>free tracker.</em></h2>
+   <p>Get the Notion template by email. It includes sample entries to help you understand the setup. Replace them with your own clients and projects whenever you're ready.</p>
+  </div>
+  <div class="signup-card">
+   <p class="eyebrow">Free Notion template</p>
+   <h3>Send me the tracker.</h3>
+   <p>Enter your email and I'll send you to the template.</p>
+   <form class="signup-form" id="signup-form" action="https://app.kit.com/forms/10259972/subscriptions" method="post">
+    <input type="email" name="email_address" placeholder="Your email address" aria-label="Your email address" autocomplete="email" required>
+    <button type="submit">Get the free tracker ↗</button>
+   </form>
+   <p class="note" id="signup-note">Free. No spam. Unsubscribe anytime. You'll also get a quick email to confirm your subscription.</p>
+   <p class="error" id="signup-error" role="alert" hidden></p>
+   <div class="thanks" id="thanks" hidden>
+    <strong>You're in.</strong>
+    <p>Your tracker is ready. I've also sent you a quick email to confirm your subscription. If you don't see it, check Promotions or Spam.</p>
+    <a href="https://round-capacity-3f6.notion.site/Client-Project-Tracker-40df1e44619981c58dedf002ffe5aab0" target="_blank" rel="noopener">Open the tracker in Notion ↗</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="custom">
+ <div class="wrap custom-inner">
+  <div class="custom-copy">
+   <p class="eyebrow label">Something more tailored?</p>
+   <h2>Your business has its own <em>way of working.</em></h2>
+   <p>I also build custom Notion systems around the way you work: your services, stages, information and visual preferences. Tell me what you need, and we can start a conversation.</p>
+  </div>
+  <a class="button" href="mailto:hello@ayaatelier.in?subject=Custom%20Notion%20setup">Ask about a custom setup ↗</a>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap footer">
+ <span class="brand">Aya Atelier</span>
+ <small>Notion templates & custom builds · © 2026</small>
+</div></footer>
+
+<script>
+(function(){
+ const form=document.getElementById('signup-form');
+ const note=document.getElementById('signup-note');
+ const thanks=document.getElementById('thanks');
+ const error=document.getElementById('signup-error');
+ const button=form.querySelector('button');
+ const original=button.textContent;
+
+ function showThanks(){
+  form.hidden=true;
+  note.hidden=true;
+  error.hidden=true;
+  thanks.hidden=false;
+ }
+ function showError(){
+  button.disabled=false;
+  button.textContent=original;
+  error.textContent='Something went wrong. Please check your email address and try again.';
+  error.hidden=false;
+ }
+ if(/[?&]subscribed=1/.test(location.search))showThanks();
+
+ form.addEventListener('submit',function(e){
+  if(!window.fetch||!window.FormData)return;
+  e.preventDefault();
+  error.hidden=true;
+  button.disabled=true;
+  button.textContent='Sending...';
+
+  fetch(form.action,{
+   method:'POST',
+   body:new FormData(form),
+   headers:{'Accept':'application/json'}
+  }).then(function(response){
+   return response.text().then(function(body){
+    let data=null;
+    try{data=JSON.parse(body)}catch(ignore){}
+    if(data&&data.status==='success')showThanks();
+    else if(data&&data.status==='error')showError();
+    else form.submit();
+   });
+  }).catch(function(){form.submit()});
+ });
+})();
+</script>
+</body>
+</html>
