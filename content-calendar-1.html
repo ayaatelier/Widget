@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Notion Content Calendar | Aya Atelier</title>
+<meta name="description" content="A free Notion Content Calendar to plan your posts. Get the template link by email.">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: linear-gradient(#f1f1f3, #e2e2e7);
+    color: #2c2c30;
+    display: flex;
+    justify-content: center;
+    padding: 28px 16px 40px;
+  }
+  .panel {
+    width: 100%;
+    max-width: 420px;
+    height: fit-content;
+    background: linear-gradient(#fbfbfc, #ececef);
+    border-radius: 30px;
+    padding: 30px 24px 28px;
+    box-shadow:
+      inset 0 2px 0 #ffffff,
+      0 24px 44px rgba(40, 40, 50, 0.16),
+      0 3px 8px rgba(40, 40, 50, 0.10);
+  }
+  .label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.6px;
+    text-transform: uppercase;
+    color: #4a4a50;
+  }
+  .brand { text-align: center; color: #8A3B47; margin-bottom: 22px; }
+
+  /* knob */
+  .knob-wrap { display: flex; flex-direction: column; align-items: center; margin-bottom: 22px; }
+  .knob {
+    position: relative;
+    width: 104px;
+    height: 104px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 28%, #ffffff 0%, #f1f1f3 55%, #e1e1e5 100%);
+    box-shadow:
+      0 0 0 2px #34343a,
+      0 12px 18px rgba(30, 30, 40, 0.28),
+      0 3px 4px rgba(30, 30, 40, 0.30),
+      inset 0 -4px 6px rgba(0, 0, 0, 0.07),
+      inset 0 3px 4px #ffffff;
+    margin-bottom: 16px;
+  }
+  .knob::after {
+    content: "";
+    position: absolute;
+    top: 16px;
+    left: 26px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #2a2a2e;
+  }
+
+  h1 {
+    font-size: 25px;
+    line-height: 1.28;
+    margin: 0 0 10px;
+    text-align: center;
+    font-weight: 650;
+    letter-spacing: -0.2px;
+  }
+  .sub {
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: #55555c;
+    text-align: center;
+    margin: 0 0 26px;
+  }
+
+  /* feature toggles */
+  .rows { margin-bottom: 26px; }
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 2px;
+    border-bottom: 1px solid #d9d9de;
+    box-shadow: 0 1px 0 #ffffff;
+  }
+  .row:last-child { border-bottom: none; box-shadow: none; }
+  .row span { font-size: 15px; padding-right: 14px; }
+  .toggle { position: relative; width: 54px; height: 30px; flex: none; }
+  .toggle input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; z-index: 2; }
+  .track {
+    position: absolute; inset: 0;
+    border-radius: 15px;
+    background: #d3d3d9;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.18), 0 1px 0 #ffffff;
+    transition: background 0.2s;
+  }
+  .thumb {
+    position: absolute;
+    top: 3px; left: 3px;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(#ffffff, #ececef);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.30);
+    transition: transform 0.2s;
+  }
+  .toggle input:checked ~ .track { background: #38383e; }
+  .toggle input:checked ~ .thumb { transform: translateX(24px); }
+
+  /* form */
+  .field-label { display: block; margin-bottom: 10px; }
+  input[type="email"] {
+    width: 100%;
+    padding: 16px 16px;
+    font-size: 16px;
+    font-family: inherit;
+    color: #2c2c30;
+    background: #e5e5e9;
+    border: none;
+    border-radius: 15px;
+    box-shadow: inset 0 3px 7px rgba(0, 0, 0, 0.15), 0 1px 0 #ffffff;
+    margin-bottom: 16px;
+  }
+  input[type="email"]::placeholder { color: #8d8d95; }
+  input[type="email"]:focus { outline: 2px solid #9a9aa3; }
+  button {
+    width: 100%;
+    padding: 17px;
+    font-size: 16px;
+    font-weight: 650;
+    font-family: inherit;
+    letter-spacing: 0.3px;
+    color: #ffffff;
+    background: linear-gradient(#4d4d54, #2c2c31);
+    border: none;
+    border-radius: 16px;
+    box-shadow:
+      0 10px 16px rgba(30, 30, 40, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    cursor: pointer;
+  }
+  button:active {
+    transform: translateY(2px);
+    box-shadow: 0 4px 8px rgba(30, 30, 40, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  }
+  .note { font-size: 13px; color: #6d6d75; text-align: center; margin: 14px 0 0; line-height: 1.5; }
+  .foot { margin-top: 22px; text-align: center; }
+
+  /* custom setup card */
+  .custom {
+    margin-top: 28px;
+    padding: 20px 18px 18px;
+    border-radius: 20px;
+    background: #ebebef;
+    box-shadow: inset 0 3px 7px rgba(0, 0, 0, 0.09), 0 1px 0 #ffffff;
+    text-align: center;
+  }
+  .custom h2 { font-size: 17px; margin: 10px 0 8px; font-weight: 650; }
+  .custom p { font-size: 14.5px; line-height: 1.55; color: #55555c; margin: 0 0 16px; }
+  .btn2 {
+    display: block;
+    padding: 15px;
+    font-size: 15.5px;
+    font-weight: 650;
+    color: #2c2c30;
+    text-decoration: none;
+    background: linear-gradient(#ffffff, #e9e9ed);
+    border-radius: 15px;
+    box-shadow: 0 0 0 1.5px #34343a, 0 8px 12px rgba(30, 30, 40, 0.18), inset 0 2px 0 #ffffff;
+  }
+  .btn2:active { transform: translateY(2px); box-shadow: 0 0 0 1.5px #34343a, 0 3px 6px rgba(30, 30, 40, 0.18), inset 0 2px 0 #ffffff; }
+</style>
+</head>
+<body>
+  <main class="panel">
+    <div class="label brand">Aya Atelier</div>
+
+    <div class="knob-wrap" aria-hidden="true">
+      <div class="knob"></div>
+      <div class="label">Plan</div>
+    </div>
+
+    <h1>A free Notion Content Calendar</h1>
+    <p class="sub">Plan what you post, where and when, all in one place. Made for creators and small businesses.</p>
+
+    <div class="rows">
+      <div class="row">
+        <span>Calendar and board views</span>
+        <label class="toggle"><input type="checkbox" checked aria-label="Calendar and board views"><i class="track"></i><i class="thumb"></i></label>
+      </div>
+      <div class="row">
+        <span>Platform, format and status</span>
+        <label class="toggle"><input type="checkbox" checked aria-label="Platform, format and status"><i class="track"></i><i class="thumb"></i></label>
+      </div>
+      <div class="row">
+        <span>Asset ready check</span>
+        <label class="toggle"><input type="checkbox" checked aria-label="Asset ready check"><i class="track"></i><i class="thumb"></i></label>
+      </div>
+      <div class="row">
+        <span>Sample posts to edit or delete</span>
+        <label class="toggle"><input type="checkbox" checked aria-label="Sample posts to edit or delete"><i class="track"></i><i class="thumb"></i></label>
+      </div>
+    </div>
+
+    <!-- STEP: replace FORM_ACTION_HERE with the action link from your Kit form -->
+    <form id="signup" action="FORM_ACTION_HERE" method="post">
+      <label class="label field-label" for="email">Send me the link</label>
+      <input type="email" id="email" name="email_address" placeholder="you@example.com" required autocomplete="email">
+      <button type="submit">Get the free calendar</button>
+    </form>
+    <p class="note">The template is free. I will email you the link, and you can unsubscribe any time.</p>
+
+    <div class="custom">
+      <div class="label">Custom setup</div>
+      <h2>Want this set up for your business?</h2>
+      <p>I build custom Notion systems for creators and small businesses. Tell me what you need and I will reply by email.</p>
+      <a class="btn2" href="mailto:hello@ayaatelier.in?subject=Custom%20Notion%20setup%20enquiry&amp;body=Hi%20Aya%2C%0A%0AI%20would%20like%20to%20ask%20about%20a%20custom%20Notion%20setup.%0A%0AMy%20business%20or%20page%3A%20%0AWhat%20I%20need%20help%20with%3A%20%0A">Ask about a custom setup</a>
+    </div>
+
+    <div class="label foot">Made by Aya Atelier</div>
+  </main>
+
+  <script>
+    // Safety check: stops the form if the Kit link was not pasted in yet
+    document.getElementById('signup').addEventListener('submit', function (e) {
+      if (this.getAttribute('action').indexOf('FORM_ACTION_HERE') !== -1) {
+        e.preventDefault();
+        alert('The Kit form link is not pasted in yet.');
+      }
+    });
+  </script>
+</body>
+</html>
